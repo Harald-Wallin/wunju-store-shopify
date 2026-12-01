@@ -1,3 +1,30 @@
-<h1>WUNJU</h1>
+<h1>WUNJU TEST</h1>
 
 <p>We are currently building</p>
+
+{% # 'shop'= objekt från shopify, 'name'= prop, 
+    # '| escape' filter som gör HTML-specialtecken säkra att skriva som text,
+    # t.ex "<" blir "&lt;" %}
+
+<p>Store name from Shopify: <strong>{{ shop.name | escape }} </strong></p>
+
+<h2> Products </h2>
+
+<ul>
+    {% for product in collections.all.products %}
+
+        {% # ".url" tillhandahåller shopify %}
+        <li>
+            <a href="{{ product.url |escape }}">
+                {{ product.title | escape }}
+            </a>
+
+            - {{ product.price | money }}
+
+        </li>
+
+    {% else %}
+        <li> No products available yet</li>
+
+    {% endfor %}
+</ul>

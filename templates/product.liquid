@@ -1,0 +1,15 @@
+<article>
+
+    <h1>{{ product.title | escape }}</h1>
+
+    {% # money-filtret konverterar t.ex "29900" till "299,00 kr" %}
+    <p>{{ product.price | money }}</p>
+
+    <div>
+        {{ product.description }}
+    </div>
+
+    {% # routes tillhandahålls av shopify, root_url finns i routes %}
+    <a href="{{ routes.root_url | escape }}">Back to home</a>
+
+</article>
