@@ -13,6 +13,18 @@
         {{ product.description }}
     </div>
 
+{% # ".available" och 'product' = shopify-syntax %}
+    {% if product.available %}
+        {% form 'product', product %}
+            <input type="hidden" name="id" value="{{ product.first_available_variant.id}}">
+            <input type ="hidden" name="quantity" value="1">
+
+            <button type="submit"> Add to cart </button>
+        {% endform %}
+    {% else %}
+        <p>Sold out</p>
+    {% endif %}
+
     {% # routes tillhandahålls av shopify, root_url finns i routes %}
     <a href="{{ routes.root_url | escape }}">Back to home</a>
 
