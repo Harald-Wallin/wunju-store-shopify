@@ -2,4 +2,24 @@
 
 <p>Items in cart: {{ cart.item_count }}</p>
 
-<a href="{{ routes.root_url | escape }}">Continue browsing</a>
+{% if cart.item_count > 0 %}
+    <form action="{{ routes.cart.url | escape}}" method="post">
+        <ul>
+            {% for item in cart.items %}
+                <li>
+                    {{ item.title | escape}}
+                    x {{ item.quantity }}
+                    line total: {{ item.final_line_price | money }}
+
+                    <a href="{{ item.url_to_remove | escape }}">Remove </a>
+                </li>
+            {% endfor %}
+        </ul>
+    
+    <p>Subtotal: {{cart.total_price | money }}</p>
+    <button type="submit" name="checkout">Checkout</button>
+{% else %}
+    <p> Your cart is empty! </p>
+{% endif %}
+
+<a href="{{ routes.root_url | escape }}">Continue browsing </a>
