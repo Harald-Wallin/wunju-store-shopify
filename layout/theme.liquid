@@ -7,11 +7,23 @@
 
         <title>Wunju Store</title>
 
+        {{'theme.css' | asset_url | stylesheet_tag}}
+
         {% # shopify's egna syntax- providar scripts som shopify behöver %}
         {{ content_for_header }}
     </head>
 
     <body>
+        <header>
+            <a href="{{ routes.root_url | escape}}">WUNJU</a>
+
+            <nav>
+                <a href="{{routes.root_url|escape}}">Home</a>
+                <a href="{{routes.cart_url | escape}}">Cart ({{cart.item_count}})</a>
+            </nav>
+
+        </header>
+
         <main>
             {{ content_for_layout }}
         </main>
