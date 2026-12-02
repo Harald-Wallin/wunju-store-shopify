@@ -2,6 +2,10 @@
 
     <h1>{{ product.title | escape }}</h1>
 
+    {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 600 | image_tag: alt: product.title }}
+    {% endif %}
+
     {% # money-filtret konverterar t.ex "29900" till "299,00 kr" %}
     <p>{{ product.price | money }}</p>
 

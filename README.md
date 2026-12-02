@@ -1,16 +1,18 @@
 # Wunju Store - Shopify
-## Inlämningsuppgift 1, utveckling mot ehandelsplatform.
+## Inlämningsuppgift 1, utveckling mot ehandelsplattform.
 
-#### shopifie-teststore.myshopify.com
+#### https://shopifie-teststore.myshopify.com
 
 ### Förhandsvisning dev (CLI)
 shopify theme dev --nodelete
 
 ### Varför jag valde Shopify
-Mina motiv är inte särskilt avancerade- jag valde att jobba med shopify dels för att jag tidigare arbetat med WordPress, och jag ska erkänna att de nyligen uppdagade bristfälligheterna i PHP-system har avmotiverat mig att dyka in i detta kodspråk ytterligare. Å andra sidan kommer säkert PHP bli ännu säkrare efter detta, men detta är min intuition. 
-Jag ska heller inte sticka under stolen med att *tid* har spelat in i mitt val: då shopify introducerades först i kursen = mer tid, och jag känner att jag behöver detta för att propert kunna förstå nya koncept som introduceras. Jag lär mig hellre mer kontraster mellan få system, än tvärt om. 
+Mina motiv är inte särskilt avancerade- jag valde att jobba med shopify dels för att jag tidigare arbetat med WordPress, men också att *tid* har spelat in i mitt val: då shopify introducerades först i kursen = mer tid, och jag känner att jag behöver detta för att propert kunna förstå och jämföra nya koncept som introduceras. Jag lär mig hellre fler kontraster mellan få system, än tvärt om- samtidigt kommer jag *titta* på Woo/BigCommerce och försöka förstå hur grunderna likar/skiljer sig. 
 
-### Hur jag märker handelsplatformarna liknar/skiljer sig åt
+### Egen API-integration
+Jag har valt att integrera frankfurters valuta-omväxlar-API i detta projekt.
+
+### Hur jag märker handelsplattformarna liknar/skiljer sig åt
 
 #### Kodspråk
 Shopify: HTML, Liquid, CSS (t.ex "{% ... %}")
@@ -18,6 +20,7 @@ WP + WooCommerce: PHP (t.ex "<?php ... ?>") samt HTML-mallar med blockmarkering.
 BigCommerce: Handlebars, snarlik Liquid (t.ex "{{...}}")
 
 #### Layout
-Shopify: Sidmall (template) byggs utanpå layout (theme) som ett skelett
+Shopify: Gemensam layout omsluter sidmallarnas innehåll.
+Alla mallar, layouten, CSS och JS utgör själva temat.
 WP + WooCommerce: Temat innehåller sidmallar
 BigCommerce:
