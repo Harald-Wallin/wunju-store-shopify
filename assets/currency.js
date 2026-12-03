@@ -1,15 +1,21 @@
-const currencySelect = document.querySelector("#display-currency");
+console.log ("currency.js laddat");
 
-//Om currencySelect innehåller oglitigt värde
-if(!currencySelect){
+function currencySelector(){
 
-    return error("Invalid currency!");
-}else{
-    
-    //"change" = typen av envent, ungefär onChange
-    currencySelect.addEventListener("change", (event) =>{
+    const currencySelected = document.querySelector("#display-currency");
+
+    console.log("Currency Selector:", currencySelected);
+
+    //Om valutaväljaren saknas på sidan > avsluta
+    if (!currencySelected){
+        return;
+    }
+
+    //"change" = typen av event, ungefär onChange
+    currencySelected.addEventListener("change", (event)=>{
         const selectedCurrency = event.target.value;
-
         console.log("selected currency:", selectedCurrency);
     })
 }
+
+currencySelector();
