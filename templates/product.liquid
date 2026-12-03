@@ -9,6 +9,13 @@
     {% # money-filtret konverterar t.ex "29900" till "299,00 kr" %}
     <p>{{ product.price | money }}</p>
 
+    <label for="display-currency">Currency</label>
+    <select id="display-currency">
+        <option value="SEK">SEK</option>
+        <option calue="EUR">EUR</option>
+        <option value="USD">USD</option>
+    </select>
+
     <div>
         {{ product.description }}
     </div>
