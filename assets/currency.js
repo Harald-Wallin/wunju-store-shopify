@@ -20,36 +20,81 @@ async function fetchExchangeRate(currency){
     return frankfurterData.rate;
 }
 
-function currencySelector(){
+function updateConvertedPrices(currency, rate){
+    
+    const priceElements = document.querySelectorAll("[data-price-minor]");
+
+    for (const priceElement of priceElements){
+
+        /*if(currency === "SEK"){
+            priceElement.textContent = "";
+        }else{
+            const priceInSek = Number(priceElement.dataset.priceMinor) / 100;
+            const convertedPrice = priceInSek * rate;
+
+            priceElement.textContent = `(approx. ${convertedPrice.toFixed(2)} ${currency})`;
+        } */
+
+            const priceInSek = Number(priceElement.dataset.priceMinor) / 100;
+            const convertedPrice = priceInSek * rate;
+
+            priceElement.textContent = `${convertedPrice.toFixed(2)} ${currency}`;
+        
+    }
+}
+
+function currencySelector() {
 
     const currencySelected = document.querySelector("#display-currency");
 
-    console.log("Currency Selector:", currencySelected);
-
-    //Om valutaväljaren saknas på sidan > avsluta
-    if (!currencySelected){
+    if (!currencySelected) {
         return;
     }
 
-    //"change" = typen av event, ungefär onChange
-    currencySelected.addEventListener("change", async (event)=>{
+    //localStorage för vald valuta
+    const savedCurrency = localStorage.getItem("displayCurrency");
 
-        const selectedCurrency = event.target.value;
+    //lat förkortning
+    const sc = savedCurrency;
 
-        console.log("selected currency:", selectedCurrency);
+    if (sc === "SEK" || sc === "EUR" || sc === "USD"){
+        currencySelected.value = savedCurrency;
+    }
 
-        try{
 
+    async function updatePricesForSelectedCurrency() {
+
+        const selectedCurrency = currencySelected.value;
+
+        //default
+        updateConvertedPrices("SEK", 1);
+
+        try {
             const rate = await fetchExchangeRate(selectedCurrency);
-            console.log("1 SEK =", rate.toFixed(2), selectedCurrency);
 
-        } catch (error){
+            //kontrollera att kunden inte hunnit välja en annan valuta
+            if (currencySelected.value === selectedCurrency) {
+                updateConvertedPrices(selectedCurrency, rate);
 
+                console.log("1 SEK =", rate.toFixed(2), selectedCurrency);
+            }
+
+        } catch (error) {
             console.error("Could not load exchange rate:", error.message);
         }
+    }
 
-        
-    })
+    currencySelected.addEventListener("change", () => {
+
+        //spara valet i localstorage/browser
+        localStorage.setItem("displayCurrency", currencySelected.value);
+
+        updatePricesForSelectedCurrency();
+    });
+
+    //sida öppnas > uppdatera priser
+    updatePricesForSelectedCurrency();
 }
+
 
 currencySelector();
