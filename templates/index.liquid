@@ -15,11 +15,11 @@
 
         {% # ".url" tillhandahåller shopify %}
         <li>
-            <a href="{{ product.url |escape }}">
-                {{ product.title | escape }}
-            </a>
+            <a href="{{ product.url |escape }}">{{ product.title | escape }}</a> -
+            {% # {{ product.price | money }} %}
 
-            - {{ product.price | money }}
+            {% # "data-price-minor"- en egetskapat attribut på span-elementet, "data-"= lägger egen data på elementet %}
+            <span data-price-minor="{{product.price}}">{{product.price | money}}</span>
 
         </li>
 

@@ -3,20 +3,30 @@
 <p>Items in cart: {{ cart.item_count }}</p>
 
 {% if cart.item_count > 0 %}
-    <form action="{{ routes.cart.url | escape}}" method="post">
+    <form action="{{ routes.cart_url | escape}}" method="post">
         <ul>
             {% for item in cart.items %}
                 <li>
                     {{ item.title | escape}}
                     x {{ item.quantity }}
-                    line total: {{ item.final_line_price | money }}
+
+                    line total:
+
+                    <span data-price-minor=" {{ item.final_line_price}}">
+                        {{item.final_line_price | money}}
+                    </span>
 
                     <a href="{{ item.url_to_remove | escape }}">Remove </a>
                 </li>
             {% endfor %}
         </ul>
+    </form>
     
-    <p>Subtotal: {{cart.total_price | money }}</p>
+    <p>Subtotal: 
+        <span data-price-minor="{{cart.total_price}}">
+            {{cart.total_price | money }}
+        </span>    
+    </p>
     <button type="submit" name="checkout">Checkout</button>
 {% else %}
     <p> Your cart is empty! </p>

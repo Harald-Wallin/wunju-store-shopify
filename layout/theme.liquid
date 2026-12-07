@@ -9,6 +9,9 @@
 
         {{'theme.css' | asset_url | stylesheet_tag}}
 
+        {% # "defer" = låter browsern läsa färdigt HTML-dokumentet innan skriptet körs %}
+        <script src="{{'currency.js' | asset_url}}" defer></script>
+
         {% # shopify's egna syntax- providar scripts som shopify behöver %}
         {{ content_for_header }}
     </head>
@@ -22,6 +25,15 @@
                 <a href="{{routes.cart_url | escape}}">Cart ({{cart.item_count}})</a>
             </nav>
 
+            <div>
+                <label for="display-currency">Currency</label>
+                <select id="display-currency">
+                    <option value="SEK">SEK</option>
+                    <option value="EUR">EUR</option>
+                    <option value="USD">USD</option>
+                </select>
+            </div>
+            
         </header>
 
         <main>

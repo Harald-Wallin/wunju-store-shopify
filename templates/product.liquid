@@ -7,7 +7,7 @@
     {% endif %}
 
     {% # money-filtret konverterar t.ex "29900" till "299,00 kr" %}
-    <p>{{ product.price | money }}</p>
+    <p data-price-minor="{{product.price}}" >{{ product.price | money }}</p>
 
     <div>
         {{ product.description }}
