@@ -14,6 +14,18 @@
 
         {% # shopify's egna syntax- providar scripts som shopify behöver %}
         {{ content_for_header }}
+
+        <script src="{{ 'analytics.js' | asset_url }}" defer></script>
+
+        {% # googles egna analys-kod %}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W5KXLCQF"></script>
+
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+        </script>
+
     </head>
 
     <body>
