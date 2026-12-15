@@ -20,14 +20,16 @@
                 </li>
             {% endfor %}
         </ul>
-    </form>
     
-    <p>Subtotal: 
-        <span data-price-minor="{{cart.total_price}}">
-            {{cart.total_price | money }}
-        </span>    
-    </p>
-    <button type="submit" name="checkout">Checkout</button>
+    
+        <p>Subtotal: 
+            <span data-price-minor="{{cart.total_price}}">
+                {{cart.total_price | money }}
+            </span>    
+        </p>
+        <button type="submit" name="checkout">Checkout</button>
+    </form>
+
 {% else %}
     <p> Your cart is empty! </p>
 {% endif %}
